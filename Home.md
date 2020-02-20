@@ -16,6 +16,23 @@ The request sample datasets for the APIs can be found in the main/api/examples f
 
 After deploying the application successfully the sample datasets can be found in the API console as well.
 
+### Implementation
+* API kit router and flows for each resource method are defined in the api.xml file
+* All the implementation to the APIs are defined in the ms3-api-implementation.xml file
+* All the common loggings and its flows are defined in the common-loggins.xml file
+* All error and exceptions are being handled using global exception strategy and defined in the common-exception-handling.xml file. 
+* All external systems configurations are seperated XML file called global configuration.
+
+
+### Logging
+There are different stages of logging followed in this application. The following are the stages ENTRY, PROCESSING, EXIT, CALL-ENTRY, CALL-EXIT.
+ENTRY: this log happens whenever there is request to any of the APIs
+PROCESSING: this log happens when there is processing in the flow
+CALL-ENTRY: this log happens before making any call to the external system like a db call or http request to 3rd party API
+CALL-EXIT: this log is after getting response from the external system
+EXIT: this log happens at the end of the flow
+
+### Database
 The database structure is as follows:
 * database name : db
 * Tables: identification, address, communication
